@@ -1,0 +1,54 @@
+.practice-section {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.practice__question {
+  font-size: 20px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 25px;
+}
+
+.practice__answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.practice__answer {
+  padding: 14px 20px;
+  background: white;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  color: #495057;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.practice__answer:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.practice__answer--correct {
+  background: #d1e7dd;
+  border-color: #198754;
+  color: #0f5132;
+}
+
+.practice__answer--incorrect {
+  background: #f8d7da;
+  border-color: #842029;
+  color: #842029;
+}
+
+@media (max-width: 640px) {
+  .practice__answers {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+}

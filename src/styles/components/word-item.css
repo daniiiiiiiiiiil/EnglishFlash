@@ -1,0 +1,135 @@
+.word-item {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.word-item:hover {
+  border-color: #ced4da;
+}
+
+.word-item__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.word-item__word-row {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  margin-bottom: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.word-item__word {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.word-item__translation {
+  font-size: 18px;
+  color: #495057;
+  font-weight: 500;
+}
+
+.word-item__meta {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.word-item__category {
+  font-size: 13px;
+  font-weight: 500;
+  color: #495057;
+  background: #e9ecef;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.word-item__difficulty {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.word-item__difficulty--easy {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.word-item__difficulty--medium {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+.word-item__difficulty--hard {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.word-item__controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+  flex-wrap: wrap;
+}
+
+.word-item__learned-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  justify-content: center;
+}
+
+.word-item__checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #adb5bd;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.word-item__checkbox:checked {
+  background: #198754;
+  border-color: #198754;
+}
+
+.word-item--learned {
+  background: #f8fff9;
+  border-color: #198754;
+}
+
+@media (max-width: 640px) {
+  .word-item {
+    padding: 15px;
+  }
+  
+  .word-item__word {
+    font-size: 20px;
+  }
+  
+  .word-item__translation {
+    font-size: 16px;
+  }
+  
+  .word-item__controls {
+    flex-direction: column;
+    align-items: center;
+  }
+}
