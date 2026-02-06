@@ -1,77 +1,87 @@
-.flashcard-section {
-  margin: 30px 0;
-  text-align: center;
-}
-
 .flashcard {
-  max-width: 400px;
-  margin: 0 auto 20px;
+  position: relative;
+  width: 300px;
+  height: 200px;
+  perspective: 1000px;
+  margin: 20px auto;
+  cursor: pointer;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
 }
 
-.flashcard__inner {
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard__front,
+.flashcard__back {
+  position: absolute;
   width: 100%;
-  height: 200px;
-  background: white;
-  border: 1px solid #e9ecef;
+  height: 100%;
+  backface-visibility: hidden;
   border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 30px;
-  cursor: pointer;
-  transition: all 0.3s;
 }
 
-.flashcard__inner:hover {
-  border-color: #3498db;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+.flashcard__front {
+  background-color: #f8f9fa;
+  color: #333;
+  border: 2px solid #007bff;
+}
+
+.flashcard__back {
+  background-color: #007bff;
+  color: white;
+  transform: rotateY(180deg);
 }
 
 .flashcard__word {
-  font-size: 32px;
-  font-weight: 600;
-  color: #2c3e50;
+  font-size: 24px;
+  font-weight: bold;
   margin-bottom: 15px;
 }
 
 .flashcard__translation {
   font-size: 24px;
-  color: #495057;
-  font-weight: 500;
+  font-weight: bold;
   margin-bottom: 10px;
 }
 
 .flashcard__example {
-  font-size: 15px;
-  color: #6c757d;
+  font-size: 14px;
   font-style: italic;
-  margin-top: 15px;
   text-align: center;
 }
 
-.flashcard__flip-btn {
+.flashcard__flip-button {
   margin-top: 15px;
-  padding: 8px 20px;
-  background: #f8f9fa;
-  border: 1px solid #ced4da;
-  border-radius: 6px;
-  color: #495057;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
   cursor: pointer;
-  font-size: 14px;
-  transition: all 0.2s;
+  transition: background-color 0.3s;
 }
 
-.flashcard__flip-btn:hover {
-  background: #e9ecef;
+.flashcard__flip-button:hover {
+  background-color: #0056b3;
 }
 
-.flashcard__counter {
-  font-size: 14px;
-  color: #6c757d;
-  margin-bottom: 10px;
+.dictionary__flashcards {
+  text-align: center;
+  margin: 30px 0;
 }
 
+.dictionary__subtitle {
+  margin-bottom: 20px;
+  color: #333;
+}
 @media (max-width: 640px) {
   .flashcard__inner {
     height: 180px;

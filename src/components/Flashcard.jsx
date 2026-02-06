@@ -1,36 +1,75 @@
 import Button from "./Button"
+import { useState, useEffect } from "react";
 
-const FlashCard = (props) =>{
-    const{
-        classDiveFlashcards =  "dictionary__flashcards",
+const FlashCard = (props) => {
+    const {
+        classDiveFlashcards = "dictionary__flashcards",
         classH2Subtitle = "dictionary__subtitle",
-        clasNameDivFlashcard = "flashcard",
+        classNameDivFlashcard = "flashcard",
         classNameDivFlashcardFront = "flashcard__front",
-        classNameDivword = "flashcard__word",
+        classNameDivWord = "flashcard__word",
         classNameDivBack = "flashcard__back",
-        classNameDivTranslatiom = "flashcard__translation",
+        classNameDivTranslation = "flashcard__translation",
         classNameDivExample = "flashcard__example",
         labelFlash = "Flashcards",
         labelWord,
         labelTranslation,
-        labelExample
-    }=props
-    return(
+        labelExample,
+        onFlip,
+        isFlipped: externalIsFlipped, 
+        onFlipChange 
+    } = props;
+    
+    const [internalIsFlipped, setInternalIsFlipped] = useState(false);
+    
+    const isFlipped = externalIsFlipped !== undefined ? externalIsFlipped : internalIsFlipped;
+    
+    const handleFlip = () => {
+        const newFlippedState = !isFlipped;
+        if (externalIsFlipped === undefined) {
+            setInternalIsFlipped(newFlippedState);
+        }
+        if (onFlip) {
+            onFlip(newFlippedState);
+        }
+        if (onFlipChange) {
+            onFlipChange(newFlippedState);
+        }
+    };
+    
+    useEffect(() => {
+        if (externalIsFlipped === undefined) {
+            setInternalIsFlipped(false);
+        }
+    }, [labelWord, labelTranslation, externalIsFlipped]);
+    
+    return (
       <div className={classDiveFlashcards}>
         <h2 className={classH2Subtitle}>{labelFlash}</h2>
-        <div className={clasNameDivFlashcard}>
+        <div 
+          className={`${classNameDivFlashcard} ${isFlipped ? 'flipped' : ''}`}
+          onClick={handleFlip}
+          style={{ cursor: 'pointer' }}
+        >
           <div className={classNameDivFlashcardFront}>
-            <div className= {classNameDivword}>{labelWord}</div>
-            <Button className="flashcard__flip-button" type="button" label="Flip"></Button>
+            <div className={classNameDivWord}>{labelWord}</div>
+            <Button 
+              className="flashcard__flip-button" 
+              type="button" 
+              label={isFlipped ? "Show Front" : "Show Back"}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleFlip();
+              }}
+            />
           </div>
           <div className={classNameDivBack}>
-            <div className= {classNameDivTranslatiom}>{labelTranslation}</div>
-            <div className= {classNameDivExample}>{labelExample}</div>
+            <div className={classNameDivTranslation}>{labelTranslation}</div>
+            <div className={classNameDivExample}>{labelExample}</div>
           </div>
         </div>
       </div>
-      
-    )
+    );
 }
 
-export default FlashCard
+export default FlashCard;

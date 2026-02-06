@@ -9,11 +9,13 @@ const SearchWordForm = (props) => {
     label,
     placeholder = ' ',
     autoComplete = 'off',
-    type = 'search'
+    type = 'search',
+    value = '',
+    onChange
   } = props
 
-  return (
-    <form className={formClass}>
+   return (
+    <form className={formClass} onSubmit={(e) => e.preventDefault()}>
       <div className={fieldClass}>
         <label className={labelClass} htmlFor={htmlFor}>
           {label}
@@ -24,6 +26,8 @@ const SearchWordForm = (props) => {
           placeholder={placeholder}
           autoComplete={autoComplete}
           type={type}
+          value={value}
+          onChange={onChange}
         />
       </div>
     </form>

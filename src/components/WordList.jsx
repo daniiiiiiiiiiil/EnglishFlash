@@ -30,14 +30,29 @@ const WordList = (props) => {
         stroke="#757575",
         strokeWidth="2",
         strokeLinecap="round",
-        strokeLinejoin="round"
+        strokeLinejoin="round",
+        isLearned = false,
+        onToggleLearned,
+        onDelete
     }=props
-    return(
+    const handleCheckboxChange = () => {
+        if (onToggleLearned) {
+            onToggleLearned();
+        }
+    }
+    
+    const handleDelete = () => {
+        if (onDelete) {
+            onDelete();
+        }
+    }
+     return(
     <ul className={classul}>
         <li className={classli}>
           <div className={classDivContent}>
             <div className={classDivMain}>
               <span className={classSpanEnglish}>{labelEnglish}</span>
+                <span style={{ margin: "0 5px" }}>—</span>
               <span className={classSpanTranslation}>{labelTranslation}</span>
             </div>
             <div className={classDivMeta}>
@@ -50,9 +65,10 @@ const WordList = (props) => {
               className={classCheckbox}
               id={id}
               type={type}
-              checked
+              checked={isLearned}
+              onChange={handleCheckboxChange}
             />
-            <label className={labelItem} htmlFor={htmlFor}>
+            <label className={labelItem} htmlFor={htmlFor || id}>
               Learned
             </label>
             <Button
@@ -60,6 +76,7 @@ const WordList = (props) => {
               aria-label="Delete"
               title="Delete"
               label="Delete"
+              onClick={handleDelete}
             >
               <svg
                 width={width}

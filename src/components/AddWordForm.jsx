@@ -13,8 +13,23 @@ const AddWordForm = (props) => {
         autoComplete = "off",
         label1,
         label2,
+        onAddWord,             
+        englishValue,           
+        onEnglishChange,        
+        translationValue,    
+        onTranslationChange
     } = props
-    return (<form className={classForm}>
+
+       const handleSubmit = (e) => {
+        e.preventDefault() 
+        if (englishValue?.trim() && translationValue?.trim()) {
+            onAddWord() 
+        }
+    }
+    
+
+    return (
+      <form className={classForm} onSubmit={handleSubmit}>
         <div className={classDive}>
           <label className={classLabel} htmlFor={htmlFor1}>
             {label1}
@@ -24,6 +39,8 @@ const AddWordForm = (props) => {
             id={id1}
             placeholder={placeholder}
             autoComplete={autoComplete}
+            value={englishValue || ''}                   
+            onChange={(e) => onEnglishChange(e.target.value)}
           />
         </div>
         <div className={classDive}>
@@ -35,9 +52,17 @@ const AddWordForm = (props) => {
             id={id2}
             placeholder={placeholder}
             autoComplete={autoComplete}
+            value={translationValue || ''}                 
+            onChange={(e) => onTranslationChange(e.target.value)} 
           />
         </div>
-        <Button className="button" type="submit" label="Add wor"></Button>
-      </form>)
+        <Button 
+          className="button" 
+          type="submit" 
+          label="Add word" 
+        />
+      </form>
+    )
 }
+
 export default AddWordForm
